@@ -1,13 +1,14 @@
 import { Button } from "@heroui/react";
-import { FaRegSmile } from "react-icons/fa";
+import Link from "next/link";
 
 export default function Home() {
   return (
     <div>
       <h1 className="text-3xl">Hello app!</h1>
       <Button>
-        <FaRegSmile />
-        Click me
+        <Link href='/members'>
+          Go to members
+        </Link>
       </Button>
     </div>
   );
