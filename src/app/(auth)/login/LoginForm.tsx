@@ -38,7 +38,7 @@ export default function LoginForm() {
         <TextField defaultValue='' aria-label="password" isInvalid={!!errors.password}>
           <Input
             type="password"
-            placeholder="Enter your email"
+            placeholder="Enter your password"
             {...register('password')}
           />
           <FieldError>{errors.password?.message}</FieldError>
