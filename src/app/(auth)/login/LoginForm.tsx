@@ -1,16 +1,14 @@
 'use client';
 
 import { Button, Card, CardHeader, Input } from "@heroui/react";
-import { SyntheticEvent, useState } from "react";
+import { useForm } from "react-hook-form";
 import { GiPadlock } from "react-icons/gi";
 
 export default function LoginForm() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const {register, handleSubmit} = useForm();
 
-  const handleSubmit = (event: SyntheticEvent) => {
-    event.preventDefault()
-    console.log('Login: ', {email, password});
+  const onSubmit = (data: any) => {
+    console.log('Login: ', {data});
   }
   
   return (
@@ -25,18 +23,18 @@ export default function LoginForm() {
         </div>
       </CardHeader>
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4 px-6 py-4">
+      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4 px-6 py-4">
         <Input
           type="email"
           placeholder="Enter your email"
-          value={email}
-          onChange={e => setEmail(e.target.value)}
+          defaultValue=''
+          {...register('email')}
         />
         <Input
           type="password"
           placeholder="Enter your password"
-          value={password}
-          onChange={e => setPassword(e.target.value)}
+          defaultValue=''
+          {...register('password')}
         />
         <Button type="submit" className="w-full">
           Sign in
