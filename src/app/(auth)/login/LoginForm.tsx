@@ -1,14 +1,18 @@
 'use client';
 
-import { Button, Card, CardHeader, Input } from "@heroui/react";
+import { LoginSchema, loginSchema } from "@/lib/schemas/loginSchema";
+import { Button, Card, CardHeader, FieldError, Input, TextField } from "@heroui/react";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { GiPadlock } from "react-icons/gi";
 
 export default function LoginForm() {
-  const {register, handleSubmit} = useForm();
+  const {register, handleSubmit, formState: {errors}} = useForm<LoginSchema>({
+    resolver: zodResolver(loginSchema)
+  });
 
-  const onSubmit = (data: any) => {
-    console.log('Login: ', {data});
+  const onSubmit = (data: LoginSchema) => {
+    console.log({data});
   }
   
   return (
@@ -24,18 +28,21 @@ export default function LoginForm() {
       </CardHeader>
 
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4 px-6 py-4">
-        <Input
-          type="email"
-          placeholder="Enter your email"
-          defaultValue=''
-          {...register('email')}
-        />
-        <Input
-          type="password"
-          placeholder="Enter your password"
-          defaultValue=''
-          {...register('password')}
-        />
+        <TextField defaultValue='' aria-label="email" isInvalid={!!errors.email}>
+          <Input
+            placeholder="Enter your email"
+            {...register('email')}
+          />
+          <FieldError>{errors.email?.message}</FieldError>
+        </TextField>
+        <TextField defaultValue='' aria-label="password" isInvalid={!!errors.password}>
+          <Input
+            type="password"
+            placeholder="Enter your email"
+            {...register('password')}
+          />
+          <FieldError>{errors.password?.message}</FieldError>
+        </TextField>
         <Button type="submit" className="w-full">
           Sign in
         </Button>
